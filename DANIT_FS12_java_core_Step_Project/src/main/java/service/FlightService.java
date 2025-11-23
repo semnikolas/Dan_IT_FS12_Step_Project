@@ -64,6 +64,11 @@ public class FlightService {
         return flightsByDestinationAndDataAndSizeFreeSeats;
     }
 
+    public Flight chooseFlightByNumber(String destination, LocalDate departureDate, int sizeBooking, int pozition) {
+        List<Flight> flights = findByDestinationAndDateAndSizeFreeSeats(destination, departureDate, sizeBooking);
+        return flights.get(pozition);
+    }
+
     public List<Flight> flightsForDay() {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime nowPlusDay = now.plusDays(1);
@@ -79,15 +84,6 @@ public class FlightService {
                 .toList();
 
         return flightsForDay;
-    }
-
-    public static void main(String[] args) {
-        FlightService flightService = new FlightService(new CollectionFlightDao());
-        System.out.println(flightService.getFlights());
-        System.out.println("-------------");
-        //LocalDate localDate=LocalDate.of(2025,11,24);
-        //System.out.println(flightService.findByDestinationAndDateAndSizeFreeSeats("Lviv", localDate, 5));
-        //System.out.println(flightService.getFlight(99));
     }
 }
 

@@ -39,6 +39,10 @@ public class FlightController {
         return flightService.findByDestinationAndDateAndSizeFreeSeats(destination, departureDate, sizeBooking);
     }
 
+    public Flight chooseFlightByNumber(String destination, LocalDate departureDate, int sizeBooking, int pozition) {
+        return flightService.chooseFlightByNumber(destination, departureDate, sizeBooking, pozition);
+    }
+
     public List<Flight> flightsForDay() {
         return flightService.flightsForDay();
     }

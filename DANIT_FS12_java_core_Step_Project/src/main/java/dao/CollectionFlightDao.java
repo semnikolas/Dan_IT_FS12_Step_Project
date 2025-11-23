@@ -28,9 +28,10 @@ public class CollectionFlightDao implements FlightDao {
         int id = 1;
         for (int i = 0; i < 100; i++) {
             if (i == 40) {
-                date=date.plusDays(1);
-            }if(i==60){
-                date=date.plusDays(1);
+                date = date.plusDays(1);
+            }
+            if (i == 60) {
+                date = date.plusDays(1);
             }
             time = time.plusHours(1);
             int freeSeats = random.nextInt(30);
@@ -96,8 +97,8 @@ public class CollectionFlightDao implements FlightDao {
     @Override
     public Flight getFlight(int id) {
         Flight flight = new Flight(id);
-        if(flights.contains(flight)) {
-           return flights.get(flights.indexOf(flight));
+        if (flights.contains(flight)) {
+            return flights.get(flights.indexOf(flight));
         }
         return null;
     }
@@ -107,6 +108,5 @@ public class CollectionFlightDao implements FlightDao {
         loadFromFile();
         return flights;
     }
-
 }
 
